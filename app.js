@@ -4,6 +4,10 @@ import { designLink, readDesign } from './design.js';
 import { loadRecentWeather } from './recent.js';
 
 const classroom = document.documentElement.hasAttribute('data-classroom');
+const configuredOrigin = document.documentElement.dataset.leaderboard ?? '';
+const workerOrigin = /^https:\/\/gridcraft-leaderboard\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.workers\.dev$/;
+const leaderboardOrigin = !classroom && workerOrigin.test(configuredOrigin) ? configuredOrigin : '';
+const hasLeaderboard = classroom || Boolean(leaderboardOrigin);
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const number = n => Math.round(n).toLocaleString('en-US');
@@ -332,7 +336,9 @@ function shareDesign() {
       <input class="link-field" id="shared" type="text" placeholder="Paste a Gridcraft link" required autocomplete="off">
       <p class="error" role="alert"></p>
       <button type="submit" class="secondary">Open design</button>
-    </form>` : '<p class="credit">For class credit, send the link to your teacher. This site does not collect student codes or post scores.</p>'}`);
+    </form>` : leaderboardOrigin
+      ? '<p class="credit">Sharing a link leaves out your student code. To post a score, run the simulation and choose Submit score.</p>'
+      : '<p class="credit">For class credit, send the link to your teacher. This site does not collect student codes or post scores.</p>'}`);
   const link = $('#design-url');
   link.value = designLink(city.id, mix, quality, dayIndex);
   link.onclick = () => link.select();
@@ -398,7 +404,10 @@ $('#help').onclick = () => {
     <p>Test all 8,760 hours of 2023. Reach the goal in all 12 months within budget and land limits. Extra energy cannot carry over to another month.</p>
     <h3>Compare results</h3>
     <p>Compare costs per US ton of CO₂ saved using June 15–28, 2023. Lower is better. You can also test the last two weeks of weather for practice.</p>
-    <p>${classroom ? 'Submit with a private student code. The server checks your design and keeps the best qualifying score in each city. To open a shared link, choose Share and paste it into the student design field.' : 'Choose Share to copy a link to your design. Send it to your teacher to have your work checked on the classroom server.'}</p>
+    ${hasLeaderboard
+      ? '<p>You can practice and share designs without a code. To submit a qualifying design, choose Submit score and enter the private code from your teacher. The server checks your design and keeps your best score in each city under your assigned nickname.</p>'
+      : '<p>Choose Share to copy a link to your design. Send it to your teacher to have your work checked on the classroom server.</p>'}
+    ${classroom ? '<p>To open a shared link, choose Share and paste it into the student design field.</p>' : ''}
     <p class="credit">Weather adapted from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> (ERA5).</p>`);
 };
 
@@ -489,7 +498,7 @@ function enterScore() {
     <form>
       <label for="code">Student code</label>
       <input id="code" type="password" autocomplete="off" required placeholder="XXXX-XXXX-XXXX" maxlength="24">
-      <p>Use the private code from your teacher. Only your assigned nickname will appear on the leaderboard.</p>
+      <p>Enter only the private code from your teacher. The leaderboard shows your assigned nickname and score. You can practice and share designs without a code.</p>
       <p class="error" role="alert"></p>
       <div class="buttons">
         <button class="secondary" type="button" id="back">Back</button>
@@ -506,8 +515,8 @@ function enterScore() {
     submit.disabled = true;
     form.querySelector('.error').textContent = '';
     try {
-      const response = await fetch('/api/submit', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const response = await fetch(leaderboardOrigin + '/api/submit', {
+        method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ city: city.id, mix, quality, code: code.value.trim() }),
       });
       const result = await response.json();
@@ -527,7 +536,7 @@ function enterScore() {
   };
 }
 
-if (classroom) {
+if (hasLeaderboard) {
   $('#board').hidden = false;
   $('#board').onclick = () => leaderboard(city);
 }
@@ -545,15 +554,15 @@ async function leaderboard(selected, submission) {
   $('#content select').onchange = event => leaderboard(cities.find(c => c.id === event.target.value));
   const box = $('#standings');
   try {
-    const response = await fetch('/api/leaderboard?city=' + selected.id);
+    const response = await fetch(leaderboardOrigin + '/api/leaderboard?city=' + selected.id);
     if (!response.ok) throw new Error();
     const { entries } = await response.json();
     if (!entries.length) {
       box.innerHTML = `<div class="empty">${icon('trophy')}<h3>No scores yet</h3>
-        <p>Run a simulation and enter your student code to post the first result for ${selected.name}.</p></div>`;
+        <p>To post a qualifying result for ${selected.name}, use the private code from your teacher. You can practice and share designs without a code.</p></div>`;
       return;
     }
-    box.innerHTML = table(['Rank', 'Student', 'CO₂ tons', 'Cost/ton'],
+    box.innerHTML = table(['Rank', 'Nickname', 'CO₂ tons', 'Cost/ton'],
       entries.map(() => ['', '', '', '']), 'Class standings');
     box.querySelectorAll('tbody tr').forEach((row, i) => {
       const entry = entries[i];
@@ -645,13 +654,14 @@ $('#run').onclick = () => {
     </details>
     <button id="recent">${icon('chart')} Test the last 14 days</button>
     <div id="comparison" aria-live="polite"></div>
+    ${leaderboardOrigin && eligible ? '<p class="credit">Submitting a score requires a private code from your teacher. You can share your design without one.</p>' : ''}
     <div class="buttons">
       <button class="secondary" id="adjust">Adjust mix</button>
-      ${classroom ? `<button class="primary" id="enter" ${eligible ? '' : 'disabled'}>${icon('trophy')} Submit score</button>`
+      ${hasLeaderboard ? `<button class="primary" id="enter" ${eligible ? '' : 'disabled'}>${icon('trophy')} Submit score</button>`
         : `<button class="primary" id="enter">${icon('link')} Share design</button>`}
     </div>`);
   $('#adjust').onclick = () => dialog.close();
-  $('#enter').onclick = classroom ? enterScore : shareDesign;
+  $('#enter').onclick = hasLeaderboard ? enterScore : shareDesign;
   $('#recent').onclick = compare;
 };
 

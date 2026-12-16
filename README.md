@@ -4,7 +4,13 @@
 
 Choose a city, set the number and quality of renewable energy projects, and test the plan against a year of hourly wind and sunlight. Each month has its own production requirement. Designs must stay within the city's budget and land area.
 
-Choose **Save design**, change the mix, then use **Compare designs** to see how the same weather affects both plans. **Share** creates a link to the current city's equipment settings and day. The link lets your teacher or a classmate run the same design. The public site does not accept student codes or post scores.
+Choose **Save design**, change the mix, then use **Compare designs** to see how the same weather affects both plans. **Share** creates a link to the current city's equipment settings and day. The link lets your teacher or a classmate run the same design.
+
+## Class leaderboard
+
+Practice and share designs without a code. To post a qualifying plan, choose **Run simulation → Submit score** and enter the private code your teacher gave you. Keep the code to yourself. Anyone with it can submit under your nickname.
+
+The server checks all 12 monthly goals, land and budget, and recalculates the score. **Leaderboard** shows assigned nicknames and results by city. Your lowest qualifying cost per ton counts, and ties share a rank.
 
 ## Sources
 
