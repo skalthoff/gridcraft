@@ -2,15 +2,24 @@
 
 [Open the renewable energy lab](https://skalthoff.github.io/gridcraft/)
 
-Choose a city, set the number and quality of renewable energy projects, and test the plan against a year of hourly wind and sunlight. Each month has its own production requirement. Designs must stay within the city's budget and land area.
+Build a renewable energy mix for one of five cities. Meet the electricity target in every month of 2023 while staying within budget and land limits. A surplus in July cannot make up for a shortfall in December.
 
-Choose **Save design**, change the mix, then use **Compare designs** to see how the same weather affects both plans. **Share** creates a link to the current city's equipment settings and day. The link lets your teacher or a classmate run the same design.
+## Try a design
+
+1. Select the city name to open the map. **View city data** shows equipment limits and weather.
+2. Adjust **Units** and **Quality** for wind, solar, geothermal and biomass. Select a source name to compare its five equipment levels.
+3. Choose **Save design**, then change a setting. Inspect an hour on the chart or open **Compare designs**. The dotted line shows the saved plan on the same day.
+4. Choose **Run simulation** to see the strongest and weakest months. **Monthly energy breakdown** shows each surplus and shortfall in MWh.
+
+**Share → Copy link** keeps a copy of the current settings and date. Your code and score stay out of the link. Reloading clears temporary saved designs.
 
 ## Class leaderboard
 
-Practice and share designs without a code. To post a qualifying plan, choose **Run simulation → Submit score** and enter the private code your teacher gave you. Keep the code to yourself. Anyone with it can submit under your nickname.
+Practice without a code. To post a qualifying plan, choose **Run simulation → Submit score** and enter the private code from your teacher. Keep the code to yourself. Anyone with it can submit under your nickname.
 
-The server checks all 12 monthly goals, land and budget, and recalculates the score. **Leaderboard** shows assigned nicknames and results by city. Your lowest qualifying cost per ton counts, and ties share a rank.
+The server recalculates every submitted design. **Leaderboard** shows the best result for each nickname in the selected city. Choose **Refresh** to see new results. The lowest cost per US ton of CO₂ saved wins, and equal costs share a rank.
+
+Everyone uses June 15–28, 2023 for the ranked comparison. **Test the last 14 days** uses recent weather for practice.
 
 ## Sources
 

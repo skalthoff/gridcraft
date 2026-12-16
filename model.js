@@ -1,4 +1,4 @@
-import { weather } from './weather.js';
+import { weather } from './weather.js?v=545f6910647f';
 
 // Classroom project sizes. Budget and cost are $M, site area is hectares,
 // capacity is MW. Each city's scale changes all three unit properties together.

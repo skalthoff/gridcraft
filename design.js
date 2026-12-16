@@ -1,4 +1,4 @@
-import { cities, validateMix, validateQuality } from './model.js';
+import { cities, validateMix, validateQuality } from './model.js?v=545f6910647f';
 
 const sources = ['wind', 'solar', 'geothermal', 'biomass'];
 const site = 'https://skalthoff.github.io/gridcraft/';

@@ -8,8 +8,8 @@
   <title>Gridcraft · Renewable Energy Simulator</title>
   <link rel="icon" href="./assets/favicon.svg">
   <link rel="preload" href="./assets/DM-Sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=545f6910647f">
+  <script type="module" src="./app.js?v=545f6910647f"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,10 +36,6 @@
     </symbol>
     <symbol id="chevron" viewBox="0 0 24 24">
       <path d="M6 9l6 6l6 -6" />
-    </symbol>
-    <symbol id="pin" viewBox="0 0 24 24">
-      <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
-      <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" />
     </symbol>
     <symbol id="reset" viewBox="0 0 24 24">
       <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
@@ -69,18 +65,6 @@
       <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" />
       <path d="M9 4v13" />
       <path d="M15 7v13" />
-    </symbol>
-    <symbol id="land" viewBox="0 0 24 24">
-      <path d="M12 4l-8 4l8 4l8 -4l-8 -4" />
-      <path d="M4 12l8 4l8 -4" />
-      <path d="M4 16l8 4l8 -4" />
-    </symbol>
-    <symbol id="wallet" viewBox="0 0 24 24">
-      <path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" />
-      <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" />
-    </symbol>
-    <symbol id="check" viewBox="0 0 24 24">
-      <path d="M5 12l5 5l10 -10" />
     </symbol>
     <symbol id="bolt" viewBox="0 0 24 24">
       <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" />
@@ -135,7 +119,7 @@
               <span class="down"><svg><use href="#chevron"/></svg></span>
             </button>
           </h1>
-          <p>Generate <b id="target">27,000 MWh</b> each month. Stay within budget and keep the cost per ton of CO₂ saved as low as you can.</p>
+          <p>Generate <b id="target">27,000 MWh</b> each month<span> within budget and land limits</span>. Aim for the lowest cost per ton of CO₂ saved.</p>
           <button id="data">View city data</button>
         </div>
         <img id="landscape" src="./assets/tucson.jpg" alt="" fetchpriority="high">
@@ -154,6 +138,7 @@
       <section class="panel forecast" aria-labelledby="forecast-title">
         <div class="section-head">
           <h2 id="forecast-title">Hourly output</h2>
+          <span class="touch-hint">Tap an hour</span>
           <div class="legend"><span>Generation</span><span id="saved-key" hidden>Saved</span><span>Target pace</span></div>
         </div>
         <div class="conditions" aria-label="Daily conditions">
@@ -164,7 +149,7 @@
         <div class="plot">
           <svg id="chart-area" role="img" aria-label="Hourly generation and average power needed for this month's target in megawatts"></svg>
           <input type="range" id="probe" aria-label="Inspect hour" min="0" max="23" value="12">
-          <div id="tooltip" hidden></div>
+          <div id="tooltip" aria-hidden="true" hidden></div>
         </div>
         <div class="chart-foot">
           <div class="day-switch">
@@ -182,20 +167,28 @@
         </div>
       </section>
       <section class="panel summary" aria-label="Plan totals">
-        <div class="budget">
+        <div class="stat budget">
           <div class="stat-head">
-            <span class="stat-label"><svg><use href="#wallet"/></svg><span id="budget-label">Budget used</span></span>
+            <span class="stat-label">Budget used</span>
             <div class="amount"><strong id="cost"></strong> / <span id="limit"></span></div>
           </div>
-          <div class="track"><div id="spending"></div></div>
+          <div class="track" aria-hidden="true"><div id="spending"></div></div>
         </div>
-        <div class="stat">
-          <div><span class="stat-label">Months on target</span><strong id="coverage"></strong></div>
+        <div class="stat coverage">
+          <div class="stat-head">
+            <span class="stat-label">Months on target</span>
+            <strong id="coverage"></strong>
+          </div>
+          <div id="month-strip" role="img"></div>
         </div>
-        <div class="stat">
-          <div><span class="stat-label">Land used</span><div class="amount"><strong id="area-used"></strong> / <span id="area-limit"></span> ha</div></div>
+        <div class="stat land">
+          <div class="stat-head">
+            <span class="stat-label">Land used</span>
+            <div class="amount"><strong id="area-used"></strong> / <span id="area-limit"></span> ha</div>
+          </div>
+          <div class="track" aria-hidden="true"><div id="footprint"></div></div>
         </div>
-        <button class="primary" id="run"><svg><use href="#play"/></svg>Run simulation</button>
+        <button class="primary" id="run" aria-describedby="warning"><svg><use href="#play"/></svg>Run simulation</button>
         <div id="warning" role="status" hidden></div>
       </section>
     </div>
